@@ -1,0 +1,16 @@
+<h2>Dashboard</h2>
+<p><strong>Total Expenses:</strong> {{ totalExpenses }}</p>
+<p><strong>Budget:</strong> {{ budget }}</p>
+
+<div style="width: 100%; background-color: lightgray; border-radius: 10px; height: 20px;">
+  <div [style.width.%]="percentageSpent" [style.backgroundColor]="percentageSpent > 100 ? 'red' : 'green'" 
+       style="height: 100%; border-radius: 10px;">
+  </div>
+</div>
+
+<p *ngIf="totalExpenses > budget" style="color: red;">
+  ⚠️ Warning! You have exceeded your budget.
+</p>
+
+<a routerLink="/add-expense">Add Expense</a> | 
+<a routerLink="/expense-list">View Expenses</a>

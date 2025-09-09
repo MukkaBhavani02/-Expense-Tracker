@@ -1,0 +1,15 @@
+<h2>Daily Expense Summary</h2>
+
+<label>Select Date: </label>
+<input type="date" [(ngModel)]="selectedDate" (change)="loadDailyExpenses()">
+
+<p><strong>Total Expenses:</strong> {{ currency }}{{ totalExpenses }}</p>
+
+<h3>Category-wise Expenses:</h3>
+<ul>
+  <li *ngFor="let category of categoryWiseExpenses | keyvalue">
+    <strong>{{ category.key }}:</strong> {{ currency }}{{ category.value }}
+  </li>
+</ul>
+
+<button (click)="shareOnWhatsApp()">📲 Share on WhatsApp</button>

@@ -1,0 +1,6 @@
+<h2>Set Budget</h2>
+<input type="number" [(ngModel)]="budget" placeholder="Enter budget" />
+<button (click)="saveBudget()">Save</button>
+
+<h3>Current Budget: ₹{{ budget }}</h3>
+<h3>Total Expenses: ₹{{ totalExpenses }}</h3>

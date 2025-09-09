@@ -1,0 +1,23 @@
+<h2>Expenses</h2>
+
+<label for="currency">Select Currency:</label>
+<select id="currency" [(ngModel)]="selectedCurrency" (change)="convertCurrency()">
+  <option *ngFor="let currency of ['USD', 'EUR', 'INR', 'GBP', 'AUD', 'CAD']" [value]="currency">
+    {{ currency }}
+  </option>
+</select>
+
+<table>
+  <tr>
+    <th>Date</th>
+    <th>Description</th>
+    <th>Category</th>
+    <th>Amount ({{ selectedCurrency }})</th>
+  </tr>
+  <tr *ngFor="let expense of convertedExpenses">
+    <td>{{ expense.date }}</td>
+    <td>{{ expense.description }}</td>
+    <td>{{ expense.category }}</td>
+    <td>{{ expense.amount }}</td>
+  </tr>
+</table>

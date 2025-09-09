@@ -1,0 +1,28 @@
+<h2>Add Expense</h2>
+
+<label>Amount:</label>
+<input type="number" [(ngModel)]="amount">
+
+<label>Category:</label>
+<input type="text" [(ngModel)]="category">
+
+<label>Description:</label>
+<input type="text" [(ngModel)]="description">
+
+<label>Date:</label>
+<input type="date" [(ngModel)]="date">
+
+<label>
+  <input type="checkbox" [(ngModel)]="recurring"> Recurring Expense
+</label>
+
+<div *ngIf="recurring">
+  <label>Recurrence Period:</label>
+  <select [(ngModel)]="recurrencePeriod">
+    <option value="daily">Daily</option>
+    <option value="weekly">Weekly</option>
+    <option value="monthly">Monthly</option>
+  </select>
+</div>
+
+<button (click)="addExpense()">Add Expense</button>
